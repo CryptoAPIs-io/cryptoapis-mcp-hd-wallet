@@ -21,7 +21,7 @@ export const HdWalletDataEvmToolSchema = z
         offset: z.number().optional().describe("Pagination offset (for list-* actions)"),
         fromAddress: z.string().optional().describe("Sender address (required for prepare-transaction)"),
         toAddress: z.string().optional().describe("Recipient address (required for prepare-transaction)"),
-        value: z.string().optional().describe("Amount in the native coin's smallest unit, e.g. wei (required for prepare-transaction)"),
+        value: z.string().optional().describe("Amount in whole native coins, not wei, e.g. \"0.001\" for 0.001 ETH (required for prepare-transaction)"),
         data: z.string().optional().describe("Hex-encoded calldata for contract interaction (prepare-transaction only)"),
         feePriority: z.enum(["slow", "standard", "fast"]).optional().describe("Fee priority level (prepare-transaction only; defaults to standard)"),
     })

@@ -23,7 +23,7 @@ export const HdWalletDataUtxoToolSchema = z
         offset: z.number().optional().describe("Pagination offset (for list-* actions)"),
         addressFormat: z.enum(["p2pkh", "p2sh", "p2wpkh", "p2pkh-cash", "p2sh-cash"]).optional().describe("UTXO list-addresses: address format"),
         derivation: z.enum(["account", "bip32"]).optional().describe("UTXO list-utxos / list-transactions: derivation type"),
-        recipients: z.array(z.object({ address: z.string(), amount: z.string() })).optional().describe("Array of {address, amount} objects (required for prepare-transaction)"),
+        recipients: z.array(z.object({ address: z.string(), amount: z.string() })).optional().describe("Recipients as {address, amount} objects, amount in the chain's main denomination, e.g. \"0.001\" for 0.001 BTC (required for prepare-transaction)"),
         feePriority: z.enum(["slow", "standard", "fast"]).optional().describe("Fee priority level (prepare-transaction only; defaults to standard)"),
     })
     .merge(RequestMetadataSchema);

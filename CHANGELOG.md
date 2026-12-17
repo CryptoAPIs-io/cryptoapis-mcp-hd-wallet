@@ -1,5 +1,11 @@
 # @cryptoapis-io/mcp-hd-wallet
 
+## 0.5.1
+
+### Patch Changes
+
+- Amount descriptions now state the unit the REST API applies: the EVM `prepare-transaction` `value` is whole native coins (not wei), and the UTXO `recipients` amount is the chain's main denomination (whole coins). No value sent by a tool changes.
+
 ## 0.5.0
 
 ### Minor Changes
