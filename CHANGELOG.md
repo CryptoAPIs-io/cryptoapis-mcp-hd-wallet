@@ -1,5 +1,14 @@
 # @cryptoapis-io/mcp-hd-wallet
 
+## 0.5.2
+
+### Patch Changes
+
+- Updated dependencies [477b166]
+- Updated dependencies [477b166]
+- Updated dependencies [477b166]
+  - @cryptoapis-io/mcp-shared@0.6.0
+
 ## 0.5.1
 
 ### Patch Changes
@@ -42,7 +51,7 @@
 
 ### Patch Changes
 
-- 7f680c2: `manage_hd_wallet`'s `blockchain`/`network` fields are now real Zod enums instead of unvalidated `z.string()` (BL-0165 item 6).
+- 7f680c2: `manage_hd_wallet`'s `blockchain`/`network` fields are now real Zod enums instead of unvalidated `z.string()`.
 
   Verified against the spec that all 5 actions (sync-wallet, list-wallets, activate-wallet, delete-wallet, get-status) share one uniform 11-chain/5-network set, so a single shared enum applies — no per-action narrowing needed here, unlike `mcp-address-history`/`mcp-address-latest`. `get-status` is absent from the current spec snapshot but shares the same URL family and error semantics live (`xpub_not_synced`, not `uri_not_found`), confirming the same set applies.
 
